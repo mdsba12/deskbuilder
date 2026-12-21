@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PDF Editor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto:wght@400;500;700&family=Caveat:wght@500&family=Dancing+Script:wght@500&family=Homemade+Apple&family=Mr+Dafoe&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon-pdf.svg">
+<link rel="stylesheet" href="../../shared.css">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<header class="top">
+  <a class="logo" href="../" data-logo="pdf" aria-label="PDF Editor home"></a>
+  <a class="chip-link" href="../../">← Desk Builder</a>
+  <div class="tools">
+    <label class="btn" title="Open a PDF file">
+      Open PDF
+      <input id="fileInput" type="file" accept="application/pdf,.pdf" hidden>
+    </label>
+    <button id="addBtn" class="btn" disabled>Add text</button>
+    <button id="signBtn" class="btn" disabled>Sign</button>
+    <div class="zoom" aria-label="Zoom">
+      <button id="zoomOut" class="icon" disabled aria-label="Zoom out">−</button>
+      <span id="zoomLabel">125%</span>
+      <button id="zoomIn" class="icon" disabled aria-label="Zoom in">+</button>
+    </div>
+    <span class="spacer"></span>
+    <span id="status" class="status" role="status"></span>
+    <button id="downloadBtn" class="btn accent" disabled>Download PDF</button>
+  </div>
+</header>
+
+<main class="workspace">
+  <section id="viewer" class="viewer">
+    <div id="empty" class="empty">
+      <h1>Edit the text in a PDF</h1>
+      <p>Open a PDF, click any line of text and change it. The font, size and colour can be changed too.</p>
+      <label class="btn primary big">
+        Choose a PDF
+        <input id="fileInput2" type="file" accept="application/pdf,.pdf" hidden>
+      </label>
+      <p class="fine">You can also drop a file here. The file stays in your browser and is never uploaded.</p>
+    </div>
+    <div id="pages" class="pages" hidden></div>
+  </section>
+
+  <aside class="panel" aria-label="Edit panel">
+    <div id="listPane" class="pane">
+      <h2>Changes</h2>
+      <p id="hint" class="muted">Open a PDF, then click a line of text on the page.</p>
+      <ul id="editList" class="list"></ul>
+    </div>
+
+    <div id="editPane" class="pane" hidden>
+      <div class="row head">
+        <h2 id="editTitle">Edit text</h2>
+        <span class="spacer"></span>
+        <button id="closeEdit" class="link">Done</button>
+      </div>
+
+      <label class="field">
+        <span>Text</span>
+        <input id="fText" type="text" autocomplete="off" spellcheck="false">
+      </label>
+      <p id="warn" class="warn" hidden></p>
+
+      <label class="field">
+        <span>Font</span>
+        <select id="fFamily"></select>
+      </label>
+      <label class="field">
+        <span>Add a Google Font</span>
+        <span class="inline"><input id="fGfName" type="text" list="fGfList" placeholder="e.g. Lora" autocomplete="off" spellcheck="false"><datalist id="fGfList"></datalist><button type="button" id="fGfAdd" class="btn small">Add</button></span>
+      </label>
+      <label class="field">
+        <span>Use your own font</span>
+        <input id="fFile" type="file" accept=".ttf,.otf">
+      </label>
+      <p class="fine">For the closest match, upload the font file the PDF uses. Only the characters you type are embedded.</p>
+
+      <div class="grid2">
+        <label class="field">
+          <span>Size</span>
+          <input id="fSize" type="number" min="4" max="200" step="0.5">
+        </label>
+        <label class="field">
+          <span>Colour</span>
+          <input id="fColor" type="color" value="#000000">
+        </label>
+      </div>
+
+      <div class="toggles">
+        <label><input id="fBold" type="checkbox"> Bold</label>
+        <label><input id="fItalic" type="checkbox"> Italic</label>
+        <label><input id="fFit" type="checkbox" checked> Shrink to fit the original width</label>
+      </div>
+
+      <div class="grid2">
+        <label class="field">
+          <span>Cover colour</span>
+          <input id="fCover" type="color" value="#ffffff">
+        </label>
+        <div class="field">
+          <span>&nbsp;</span>
+          <button id="sampleCover" class="btn small" type="button">Match background</button>
+        </div>
+      </div>
+      <p class="fine">The cover is the box that hides the original text. Use <em>Match background</em> if the page is not plain white.</p>
+
+      <div class="row foot">
+        <button id="revertEdit" class="btn ghost" type="button">Revert</button>
+      </div>
+    </div>
+  </aside>
+</main>
+
+
+<dialog id="signDlg" class="dlg" aria-labelledby="signTitle">
+  <div class="dlg-head">
+    <h2 id="signTitle">Add a signature</h2>
+    <p class="muted">It becomes a floating block. Place it, drag it, resize it. It is drawn into the downloaded PDF.</p>
+  </div>
+  <div id="sigSaved" class="sig-saved" hidden>
+    <img id="sigSavedImg" alt="Your saved signature">
+    <button id="sigSavedUse" type="button" class="btn small">Use saved signature</button>
+  </div>
+  <div class="sig-tabs" role="tablist">
+    <button type="button" role="tab" class="sig-tab on" data-sigtab="draw" aria-selected="true">Draw</button>
+    <button type="button" role="tab" class="sig-tab" data-sigtab="type" aria-selected="false">Type</button>
+    <button type="button" role="tab" class="sig-tab" data-sigtab="upload" aria-selected="false">Upload</button>
+  </div>
+  <div class="sig-body">
+    <div data-sigpane="draw">
+      <canvas id="sigPad" class="sig-pad" aria-label="Draw your signature here"></canvas>
+      <div class="row"><button id="sigUndo" type="button" class="btn small">Undo stroke</button><button id="sigClear" type="button" class="btn small ghost">Clear</button></div>
+    </div>
+    <div data-sigpane="type" hidden>
+      <label class="field"><span>Your name</span><input id="sigText" type="text" autocomplete="off" placeholder="Type your name"></label>
+      <label class="field"><span>Style</span>
+        <select id="sigFont"><option>Caveat</option><option>Dancing Script</option><option>Homemade Apple</option><option>Mr Dafoe</option></select>
+      </label>
+      <div id="sigPreviewType" class="sig-type-preview" hidden></div>
+    </div>
+    <div data-sigpane="upload" hidden>
+      <label class="field"><span>A picture of your signature (PNG or JPG)</span><input id="sigFile" type="file" accept="image/*"></label>
+      <p id="sigUpName" class="fine"></p>
+      <label class="toggles"><span class="chk"><input id="sigClean" type="checkbox" checked> Make the white paper transparent</span></label>
+    </div>
+  </div>
+  <div class="sig-ink" role="group" aria-label="Ink colour">
+    <span class="fine">Ink</span>
+    <button type="button" class="ink on" data-ink="black" aria-label="Black ink"></button>
+    <button type="button" class="ink blue" data-ink="blue" aria-label="Blue ink"></button>
+    <span class="spacer"></span>
+    <label class="chk fine"><input id="sigRemember" type="checkbox"> Remember on this device</label>
+  </div>
+  <div class="dlg-foot">
+    <button id="sigCancel" type="button" class="btn ghost">Cancel</button>
+    <button id="sigUse" type="button" class="btn accent" disabled>Place on page</button>
+  </div>
+</dialog>
+
+<script src="../../shared.js"></script>
+<script src="../vendor/pdf-lib.min.js"></script>
+<script src="../vendor/fontkit.umd.min.js"></script>
+<script src="../dist/editor.js"></script>
+</body>
+</html>

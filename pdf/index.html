@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PDF Editor: change text and sign PDFs in your browser</title>
+<meta name="description" content="Click a line in a PDF to rewrite it, add text, or place a floating signature. Everything stays in your browser.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto:wght@400;500;700&family=Caveat:wght@500&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon-pdf.svg">
+<link rel="stylesheet" href="../shared.css">
+<link rel="stylesheet" href="css/home.css">
+</head>
+<body>
+<header class="nav">
+  <div class="nav-in">
+    <a class="logo" href="../" data-logo="pdf" aria-label="Home"></a>
+    <nav class="nav-links" aria-label="Main"><a href="#how">How it works</a><a href="#features">Features</a><a href="#works">What works</a><a href="#faq">Questions</a><a href="../">All tools</a></nav>
+    <div class="nav-cta"><a class="btn accent small" href="editor/">Open the editor</a></div>
+    <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" data-icon="menu" data-size="20"></button>
+  </div>
+</header>
+<main>
+<section class="hero hero-bg">
+  <div class="fx"><i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i></div>
+  <div class="wrap hero-grid">
+    <div>
+      <h1>Change the text in a PDF. Sign it. Done.</h1>
+      <p class="lede">Click a line, rewrite it, pick a font and size. Add a floating signature and drag it where it belongs. Your file never leaves your computer.</p>
+      <div class="actions">
+        <a class="btn accent big" href="editor/">Open the editor</a>
+        <a class="btn big" href="#works">What it can and can't do</a>
+      </div>
+      <p class="fine">Works on PDFs that contain real text. A scanned PDF is a picture, so there is no text to edit. You can still sign it.</p>
+    </div>
+    <div class="mock" aria-hidden="true">
+      <div class="mock-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="mock-name">offer-letter.pdf</span></div>
+      <div class="mock-page">
+        <p class="ln">Dear Ms. Lee,</p>
+        <p class="ln">Thank you for meeting us on Tuesday. We are pleased to offer you the</p>
+        <div class="ln-edit">
+          <span class="ln-old">position of Graduate Engineer</span>
+          <span class="ln-new">position of Graduate Engineer (IC Design)</span>
+          <span class="ln-tag">Times · 12pt · bold</span>
+        </div>
+        <p class="ln">Please reply by Friday, 26 December.</p>
+        <p class="ln ln-sign">Kind regards,</p>
+        <div class="sig-float"><span>Lee Tan</span><i class="grip"></i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="how">
+  <div class="wrap">
+    <h2 class="sec-h">Three steps. No account.</h2>
+    <ol class="steps">
+      <li><span class="n">1</span><h3>Open your PDF</h3><p>Drop it on the page or choose it from your computer. Every line of text is outlined so you can see what you can change.</p></li>
+      <li><span class="n">2</span><h3>Edit or sign</h3><p>Click a line and type the new text, or press Sign and place a signature block. Set font, size, colour, bold and italic.</p></li>
+      <li><span class="n">3</span><h3>Download the copy</h3><p>You get a new file with your changes. Your original is never overwritten.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section tint" id="features">
+  <div class="wrap">
+    <h2 class="sec-h">What you can do with it</h2>
+    <div class="feat-grid">
+      <article class="feat"><span class="ico" data-icon="pen" data-size="22"></span><h3>Floating signatures</h3><p>Draw with a finger or mouse, type your name in a handwriting font, or upload a picture. It stays a block you can drag and resize.</p></article>
+      <article class="feat"><span class="ico" data-icon="text" data-size="22"></span><h3>Edit in place</h3><p>Changes sit where the old text was, on the same line, so the layout stays as it was.</p></article>
+      <article class="feat"><span class="ico" data-icon="font" data-size="22"></span><h3>Match the font</h3><p>Use the built-in Sans, Serif or Mono, or your own .ttf or .otf file. Only the characters you type are added.</p></article>
+      <article class="feat"><span class="ico" data-icon="columns" data-size="22"></span><h3>Shrink to fit</h3><p>Longer text is shrunk to fit its space. If it still doesn't fit, you are warned before you download.</p></article>
+      <article class="feat"><span class="ico" data-icon="plus" data-size="22"></span><h3>Add new text</h3><p>Place a text box anywhere on a page for a date, a note or a line to sign on.</p></article>
+      <article class="feat"><span class="ico" data-icon="lock" data-size="22"></span><h3>Private by design</h3><p>The file is read and saved in your browser. Nothing is sent to a server.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="works">
+  <div class="wrap">
+    <h2 class="sec-h">What works and what doesn't</h2>
+    <div class="works-grid">
+      <div class="yes">
+        <h3>Works well</h3>
+        <ul>
+          <li>PDFs exported from Word, Google Docs, LibreOffice or a design app, as long as they contain real text.</li>
+          <li>Changing names, dates, amounts and sentences.</li>
+          <li>Signing any PDF, including scans.</li>
+          <li>Standard fonts, or a font file you upload.</li>
+        </ul>
+      </div>
+      <div class="no">
+        <h3>Not supported yet</h3>
+        <ul>
+          <li><strong>Editing text in scanned PDFs.</strong> These are pictures, so there is no text to change.</li>
+          <li><strong>Old text stays inside the file.</strong> It is hidden under a cover, but copy, search and text extraction can still find it.</li>
+          <li><strong>An exact font match.</strong> The original font can't be reused for new characters, so the match is close but may not be exact.</li>
+          <li><strong>Rotated text and textured backgrounds.</strong> A gradient or image behind the text shows the cover as a patch.</li>
+          <li><strong>Password-protected PDFs.</strong> Remove the password first.</li>
+          <li><strong>Legally certified signatures.</strong> A placed signature is a picture, not a digital certificate.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section tint" id="faq">
+  <div class="wrap narrow">
+    <h2 class="sec-h">Questions</h2>
+    <details><summary>Is my file uploaded anywhere?</summary><p>No. The editor runs in your browser. The file is read and saved on your computer and is never sent to a server. The page loads its fonts from Google Fonts.</p></details>
+    <details><summary>Can I open it without a web server?</summary><p>Yes. Double-click <code>index.html</code> to open it in your browser. You can also host the folder on any web host.</p></details>
+    <details><summary>Does it work on my phone?</summary><p>Yes. Tap Sign, draw with your finger, tap the page to place it, then drag it. Text editing works too, but a larger screen is easier for long documents.</p></details>
+    <details><summary>Why does my scanned PDF say "no text found"?</summary><p>A scan is a photo of the page. The letters are pixels, not text, so there is nothing to select. Run the file through an OCR tool first, then edit the result.</p></details>
+    <details><summary>Is the edited file safe to share?</summary><p>The old text is still in the file, hidden under the cover. If it contains anything private, don't rely on the cover to remove it.</p></details>
+    <details><summary>Where is my saved signature kept?</summary><p>Only if you tick "Remember on this device". It is stored in this browser on this computer, and you can clear it by clearing site data.</p></details>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap band">
+    <div><h2>Ready when you are.</h2><p>Open a PDF and make the change in a minute.</p></div>
+    <a class="btn accent big" href="editor/">Open the editor</a>
+  </div>
+</section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="cols">
+      <div><a class="logo" href="../" data-logo="desk"></a><p class="blurb">PDF Editor is one of three Desk Builder tools. Letters, minutes and PDFs, all in your browser.</p></div>
+      <div><h4>Tools</h4><ul><li><a href="../letter/">Letterwright</a></li><li><a href="../minutes/">Minutes Builder</a></li><li><a href="../pdf/">PDF Editor</a></li></ul></div>
+      <div><h4>Start</h4><ul><li><a href="../letter/builder/">Write a letter</a></li><li><a href="../minutes/builder/">Take minutes</a></li><li><a href="../pdf/editor/">Edit or sign a PDF</a></li></ul></div>
+      <div><h4>Privacy</h4><ul><li><a href="../#privacy">Stays on your device</a></li><li><a href="../#faq">Questions</a></li></ul></div>
+    </div>
+    <div class="fine"><span>Desk Builder. Free tools for everyday paperwork.</span><span>No sign-up. No uploads.</span></div>
+  </div>
+</footer>
+<script src="../shared.js"></script>
+</body>
+</html>

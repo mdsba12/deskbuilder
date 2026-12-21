@@ -1,0 +1,71 @@
+/* Desk hub. Shared look is in shared.css. */
+.l { display: block; height: 7px; border-radius: 4px; background: #d3d9e4; margin: 0 0 9px; }
+.l.acc { background: var(--blue); }
+.l.r { margin-left: auto; }
+.w30 { width: 30%; } .w40 { width: 40%; } .w50 { width: 50%; } .w60 { width: 60%; } .w70 { width: 70%; } .w80 { width: 80%; } .w90 { width: 90%; } .w100 { width: 100%; }
+.doc { padding: 22px 24px; position: relative; }
+.stack { position: relative; height: 430px; }
+.stack .win { position: absolute; width: 300px; }
+.stack .w1 { left: 0; top: 40px; animation: bob 9s ease-in-out infinite alternate; }
+.stack .w2 { left: 130px; top: 0; z-index: 2; animation: bob 11s ease-in-out -3s infinite alternate; }
+.stack .w3 { left: 250px; top: 190px; z-index: 3; animation: bob 10s ease-in-out -6s infinite alternate; }
+.stack .w1 .doc { min-height: 190px; } .stack .w2 .doc { min-height: 230px; } .stack .w3 .doc { min-height: 150px; }
+.doc .h { display: block; width: 38%; height: 9px; border-radius: 4px; background: var(--ink); opacity: .8; margin: 4px 0 12px; }
+.sg { position: absolute; left: 24px; bottom: 16px; font-family: "Caveat", cursive; font-size: 30px; color: #1f3a8a; }
+.sgbox { display: inline-block; margin-top: 10px; padding: 4px 18px 4px 8px; border: 1.5px solid var(--blue); border-radius: 4px; background: rgba(59, 111, 209, .06); font-family: "Caveat", cursive; font-size: 30px; line-height: 1.1; color: #1f3a8a; }
+@keyframes bob { from { transform: translateY(0); } to { transform: translateY(-12px); } }
+
+.tools { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.tool { display: flex; flex-direction: column; gap: 14px; padding: 28px; border: 1px solid var(--line); border-radius: 22px; background: #fff; text-decoration: none; color: var(--ink); transition: border-color .15s, transform .15s, box-shadow .15s; }
+.tool:hover { border-color: var(--blue-line); transform: translateY(-3px); box-shadow: 0 22px 40px -26px rgba(44, 88, 173, .5); }
+.tool .tl { font-size: 1.5rem; }
+.tool .tl .logo { font-size: 1.5rem; pointer-events: none; }
+.tool p { margin: 0; color: var(--muted); font-size: 15.5px; }
+.mini { height: 120px; padding: 16px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); overflow: hidden; margin-top: auto; }
+.mini .l { background: #cfd6e2; }
+.mini .l.acc { background: var(--blue); }
+.tb { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; }
+.tb i { display: block; height: 14px; border: 1px solid #c3ccd9; border-radius: 2px; background: #fff; }
+.tb.big { grid-template-columns: repeat(4, 1fr); }
+.go { display: inline-flex; align-items: center; gap: 8px; color: var(--blue-deep); font-weight: 500; }
+.tool:hover .go svg { transform: translateX(3px); }
+.go svg { transition: transform .15s; }
+
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+.split.rev > :first-child { order: 0; }
+.ticks { list-style: none; margin: 24px 0 0; padding: 0; }
+.ticks li { position: relative; padding: 0 0 12px 30px; color: var(--ink-2); }
+.ticks li::before { content: ""; position: absolute; left: 0; top: .32em; width: 16px; height: 16px; border-radius: 50%; background: var(--blue-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.3l2.3 2.3 4.7-5' fill='none' stroke='%232c58ad' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 16px no-repeat; }
+.ill .bl { position: relative; padding: 10px 12px; margin: 0 -12px; border-radius: 8px; }
+.ill .bl.sel { background: rgba(59, 111, 209, .06); box-shadow: -3px 0 0 var(--blue); margin-top: 16px; margin-bottom: 16px; }
+.ill .bar { position: absolute; right: 8px; top: -17px; display: flex; gap: 8px; align-items: center; padding: 4px 10px; background: #fff; border: 1px solid var(--line-2); border-radius: 9px; font-size: 11px; color: var(--muted); box-shadow: 0 6px 14px -6px rgba(18, 22, 31, .3); }
+.ill .bar em { font-style: normal; margin-right: 6px; color: var(--ink-2); }
+.ill .bar u { text-decoration: none; }
+.addp { text-align: center; position: relative; height: 0; }
+.addp span { position: relative; top: -11px; display: inline-block; padding: 2px 12px; border-radius: 999px; border: 1px solid var(--blue-line); background: #fff; color: var(--blue-deep); font-size: 11.5px; }
+.lh .lhrow { display: flex; justify-content: space-between; margin-bottom: 16px; }
+.lg { display: inline-grid; place-items: center; width: 56px; height: 34px; border: 1.5px dashed var(--blue-line); border-radius: 8px; color: var(--blue-deep); font-size: 11px; background: var(--blue-soft); }
+.fs { margin: 0 0 6px; font-size: 26px; line-height: 1.25; }
+
+.tabs { display: inline-flex; gap: 2px; padding: 4px; border: 1px solid var(--line); background: var(--surface); border-radius: 999px; margin-bottom: 28px; flex-wrap: wrap; }
+.tabs button { font: inherit; border: 0; background: transparent; padding: 9px 20px; border-radius: 999px; cursor: pointer; color: var(--muted); }
+.tabs button:hover { color: var(--ink); }
+.tabs button.on { background: #fff; color: var(--ink); box-shadow: 0 1px 4px rgba(18, 22, 31, .15); }
+.tabpane { display: grid; grid-template-columns: 1.3fr 1fr; gap: 40px; align-items: center; padding: 36px 40px; border: 1px solid var(--line); border-radius: 24px; background: #fff; }
+.tabpane h3 { margin: 0 0 10px; font-size: 1.5rem; font-weight: 500; letter-spacing: -.02em; }
+.tabpane p { margin: 0; color: var(--muted); max-width: 34em; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips span { padding: 8px 14px; border-radius: 999px; background: var(--blue-soft); color: var(--blue-deep); font-size: 14px; }
+.fine-note { margin: 24px 0 0; color: var(--muted); font-size: 14px; max-width: 46em; }
+.band-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+
+@media (max-width: 900px) {
+  .stack { height: 380px; margin: 0 auto; width: 100%; max-width: 440px; }
+  .stack .win { width: 240px; }
+  .stack .w2 { left: 90px; } .stack .w3 { left: 170px; top: 170px; }
+  .tools, .split { grid-template-columns: 1fr; gap: 24px; }
+  .split { gap: 40px; }
+  .split.rev .ill { order: 2; }
+  .tabpane { grid-template-columns: 1fr; padding: 26px 22px; gap: 20px; }
+}
+@media (prefers-reduced-motion: reduce) { .stack .win { animation: none; } }

@@ -1,0 +1,16 @@
+/* PDF Editor homepage. The shared look comes from ../shared.css. */
+.mock { border: 1px solid var(--line-2); border-radius: 18px; background: #fff; box-shadow: 0 30px 60px -28px rgba(30, 50, 100, .35), 0 2px 6px rgba(18, 22, 31, .06); overflow: hidden; }
+.mock-bar { display: flex; align-items: center; gap: 6px; padding: 11px 14px; border-bottom: 1px solid var(--line); background: var(--surface); }
+.dot { width: 10px; height: 10px; border-radius: 50%; background: #d3d9e4; display: inline-block; }
+.mock-name { margin-left: 10px; color: var(--muted); font-size: 13px; }
+.mock-page { position: relative; padding: 38px 36px 70px; font-family: Georgia, "Times New Roman", serif; font-size: 15px; color: #111; }
+.mock-page .ln { margin: 0 0 12px; line-height: 1.5; }
+.ln-edit { margin: 0 0 12px; padding: 8px 10px; border: 1.5px dashed var(--blue); border-radius: 6px; background: var(--blue-soft); }
+.ln-old { text-decoration: line-through; color: #8a93a4; margin-right: 8px; }
+.ln-new { font-weight: 700; }
+.ln-tag { display: block; margin-top: 6px; font: 12px var(--ui); color: var(--blue-deep); }
+.ln-sign { margin-top: 24px !important; }
+.sig-float { position: absolute; left: 36px; bottom: 18px; padding: 6px 22px 6px 8px; border: 1.5px solid var(--blue); border-radius: 4px; background: rgba(59, 111, 209, .06); font-family: "Caveat", cursive; font-size: 34px; line-height: 1; color: #1f3a8a; animation: float 5s ease-in-out infinite; }
+.sig-float .grip { position: absolute; right: -8px; bottom: -8px; width: 16px; height: 16px; border-radius: 50%; background: var(--blue); border: 2px solid #fff; box-shadow: 0 2px 6px rgba(18, 22, 31, .3); }
+@keyframes float { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(26px, -6px); } }
+@media (prefers-reduced-motion: reduce) { .sig-float { animation: none; } }
